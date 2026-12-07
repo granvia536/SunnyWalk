@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.granvia536.sunnywalk',
   appName: 'SunnyWalk',
   webDir: 'dist',
-  bundledWebRuntime: false,
   android: {
     allowMixedContent: false,
   },
