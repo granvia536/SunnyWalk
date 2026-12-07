@@ -56,6 +56,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          node scripts/install-android-widget.mjs
 
       - name: Set Android version code
         env:
