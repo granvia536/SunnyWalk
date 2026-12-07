@@ -107,13 +107,13 @@ export function getExposureTheme(
       return {
         label: 'Shaded by Buildings',
         sublabel: 'Sun too low to clear facades',
-        surfaceClass: 'bg-slate-700',
+        surfaceClass: 'bg-[#536B7A]',
         textClass: 'text-slate-50',
         mutedTextClass: 'text-slate-200',
-        borderClass: 'border-slate-600',
+        borderClass: 'border-[#405765]',
         accentBgClass: 'bg-white/10',
         accentTextClass: 'text-white',
-        barColor: '#94A3B8',
+        barColor: '#536B7A',
         icon: <Cloud className="h-6 w-6 text-slate-200" aria-hidden="true" />,
       };
   }
