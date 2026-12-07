@@ -23,6 +23,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.TimeZone;
@@ -72,6 +73,17 @@ public final class SunnyWalkWidgetProvider extends AppWidgetProvider {
         }
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.sunnywalk_widget);
+        int titleColor;
+        if (altitude <= 0.5) {
+            titleColor = Color.rgb(148, 163, 184); // night: muted slate
+        } else if (sunlitPercent >= 48.0) {
+            titleColor = Color.rgb(251, 191, 36); // direct sun: gold
+        } else if (sunlitPercent >= 18.0) {
+            titleColor = Color.rgb(253, 186, 116); // partial sun: apricot
+        } else {
+            titleColor = Color.rgb(83, 107, 122); // building shade: blue-grey
+        }
+        views.setTextColor(R.id.widget_title, titleColor);
         views.setTextViewText(R.id.widget_time, time + " · Barcelona");
         views.setTextViewText(R.id.widget_status, status);
         views.setTextViewText(R.id.widget_percentage, altitude <= 0.5 ? "—" : Math.round(sunlitPercent) + "%");
@@ -151,6 +163,7 @@ fs.writeFileSync(path.join(resDir, 'layout/sunnywalk_widget.xml'), `<?xml versio
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:id="@+id/widget_title"
         android:text="SUNNYWALK · BARCELONA"
         android:textColor="#FBBF24"
         android:textSize="11sp"
