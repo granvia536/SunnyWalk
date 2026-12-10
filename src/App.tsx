@@ -429,6 +429,26 @@ export default function App() {
                   </button>
                 </div>
               </section>
+
+              {/* 3D Eixample App Icon Preview */}
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 flex items-center gap-4">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-[#151D30]">
+                  <img
+                    src="/src/assets/images/eixample_app_icon_1796934313053.jpg"
+                    alt="SunnyWalk 3D Eixample building block app icon with blue shade on the left and yellow sun on the right"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="font-display text-sm font-bold text-slate-900">
+                    3D Eixample Launcher Icon
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                    Octagonal Eixample block split between blue shade and golden sun, bundled for PWA install and Android APK builds.
+                  </p>
+                </div>
+              </section>
             </div>
           </div>
         )}

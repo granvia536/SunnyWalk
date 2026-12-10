@@ -271,4 +271,40 @@ if (!manifest.includes('SunnyWalkWidgetProvider')) {
   fs.writeFileSync(manifestPath, manifest, 'utf8');
 }
 
-console.log('Native SunnyWalk home-screen widget installed into generated Android project.');
+// Install custom 3D Eixample app launcher icons into Android mipmap directories
+const iconSrcRoot = path.resolve('scripts/android-icons');
+const densities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'];
+if (fs.existsSync(iconSrcRoot)) {
+  for (const density of densities) {
+    const srcDir = path.join(iconSrcRoot, density);
+    const destDir = path.join(resDir, `mipmap-${density}`);
+    fs.mkdirSync(destDir, { recursive: true });
+    for (const fileName of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
+      const srcFile = path.join(srcDir, fileName);
+      if (fs.existsSync(srcFile)) {
+        fs.copyFileSync(srcFile, path.join(destDir, fileName));
+      }
+    }
+  }
+
+  const anyDpiDir = path.join(resDir, 'mipmap-anydpi-v26');
+  fs.mkdirSync(anyDpiDir, { recursive: true });
+  const adaptiveXml = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
+`;
+  fs.writeFileSync(path.join(anyDpiDir, 'ic_launcher.xml'), adaptiveXml, 'utf8');
+  fs.writeFileSync(path.join(anyDpiDir, 'ic_launcher_round.xml'), adaptiveXml, 'utf8');
+
+  const valuesDir = path.join(resDir, 'values');
+  fs.mkdirSync(valuesDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(valuesDir, 'ic_launcher_background.xml'),
+    `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#151D30</color>\n</resources>\n`,
+    'utf8'
+  );
+}
+
+console.log('Native SunnyWalk home-screen widget and 3D Eixample launcher icons installed into generated Android project.');
